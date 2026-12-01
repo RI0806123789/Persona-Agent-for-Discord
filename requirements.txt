@@ -32,7 +32,7 @@ gTTS==2.5.4
 miniaudio==1.73
 httpx==0.28.1
 matplotlib==3.11.2
-numpy==2.2.6
+numpy==2.5.5
 Pillow==13.0.0
 pypdf==7.0.0
 # APIキー（Gemini / Discord）をプロジェクトルート直下の .env から読み込むために使う
