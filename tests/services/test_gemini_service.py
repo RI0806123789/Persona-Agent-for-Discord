@@ -20,7 +20,7 @@ from tests.helpers.network_guard import block_network
 
 from persona_bot.services import gemini_service
 from persona_bot.services.gemini_service import GeminiService
-from persona_bot.services.genai_client import close_genai_client, create_genai_client
+from persona_bot.services.genai_client import GENAI_API_VERSION, close_genai_client, create_genai_client
 from persona_bot.utils.usage_graph import UsageTracker
 
 
@@ -636,7 +636,7 @@ class GeminiSdkTransportTests(unittest.IsolatedAsyncioTestCase):
 
     def sdk_client(self, http_client: httpx.AsyncClient) -> genai.Client:
         return genai.Client(api_key="YOUR_API_KEY", vertexai=False,
-                            http_options=types.HttpOptions(httpx_async_client=http_client,
+                            http_options=types.HttpOptions(api_version=GENAI_API_VERSION, httpx_async_client=http_client,
                                                           async_client_args={"transport": http_client._transport},
                                                           retry_options=types.HttpRetryOptions(attempts=1)))
 
