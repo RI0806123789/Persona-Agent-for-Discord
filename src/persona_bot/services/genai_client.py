@@ -76,6 +76,11 @@ class _UploadStatusTransport(httpx.AsyncBaseTransport):
 _owned_http_clients: WeakKeyDictionary[genai.Client, httpx.AsyncClient] = WeakKeyDictionary()
 
 
+# 通常のGemini呼び出し（生成・ファイル）が使うAPIの版。google-genai 3.x で既定が v1 に変わったが、
+# 従来どおり v1beta へ固定して挙動を変えない（SDK更新で送信先が黙って変わるのを防ぐ）。
+GENAI_API_VERSION = "v1beta"
+
+
 def create_genai_client(api_key: str) -> genai.Client:
     """Developer APIとHTTPXを明示し、生成・転送の暗黙リトライを防ぐ。"""
     transport = _UploadStatusTransport(httpx.AsyncHTTPTransport(retries=0))
@@ -86,6 +91,7 @@ def create_genai_client(api_key: str) -> genai.Client:
             api_key=api_key,
             vertexai=False,
             http_options=types.HttpOptions(
+                api_version=GENAI_API_VERSION,
                 httpx_async_client=http_client,
                 # 旧SDKもHTTPXを選ぶよう、同じtransportを設定に明示する。
                 async_client_args={"transport": transport},
