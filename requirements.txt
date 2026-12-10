@@ -32,7 +32,9 @@ gTTS==2.5.4
 miniaudio==1.72
 httpx==0.28.1
 matplotlib==3.11.2
-numpy==2.5.5
+# numpy 2.5 系は Python 3.12 以上が必須のため、3.11 では 2.4 系（3.11 対応の最終系統）を使う。
+numpy==2.4.6; python_version < "3.12"
+numpy==2.5.5; python_version >= "3.12"
 Pillow==13.0.0
 pypdf==7.0.0
 # APIキー（Gemini / Discord）をプロジェクトルート直下の .env から読み込むために使う
