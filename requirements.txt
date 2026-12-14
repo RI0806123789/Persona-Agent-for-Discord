@@ -30,7 +30,7 @@ gTTS==2.5.4
 # 48kHz/ステレオ/16bit の生 PCM へデコードするために使う。
 # C ライブラリを同梱した binary wheel のため pip だけで完結する。
 miniaudio==1.73
-httpx==0.28.1
+httpx==0.29.0
 matplotlib==3.11.2
 # numpy 2.5 系は Python 3.12 以上が必須のため、3.11 では 2.4 系（3.11 対応の最終系統）を使う。
 numpy==2.4.6; python_version < "3.12"
