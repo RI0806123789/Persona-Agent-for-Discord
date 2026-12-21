@@ -21,7 +21,7 @@ google-genai==3.7.0
 # ニューラル音声を呼び出す。APIキー・アカウント登録・課金いずれも不要。
 # 日本語話者は ja-JP-NanamiNeural（女性）と ja-JP-KeitaNeural（男性）の2人で、
 # 話者・声の高さ・話す速さをサーバー側で指定できるためキャラクターごとに声を変えられる。
-edge-tts==7.4.1
+edge-tts==7.4.2
 # 読み上げの退避先。edge-tts は公式に third-party 利用が認められた API ではなく、
 # 過去に Microsoft 側の仕様変更で一時的に使えなくなった経緯があるため、
 # 失敗したときに読み上げ機能ごと止まらないよう残してある（src/persona_bot/audio/voice.py の _fetch_mp3）。
